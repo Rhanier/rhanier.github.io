@@ -7,10 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="sky-decor" aria-hidden="true">
+        <span class="sun">☀️</span>
+        <span class="cloud cloud-one">☁️</span>
+        <span class="cloud cloud-two">☁️</span>
+        <span class="cloud cloud-three">☁️</span>
+        <span class="star star-one">★</span>
+        <span class="star star-two">★</span>
+        <span class="star star-three">★</span>
+    </div>
+
     <div class="container">
         <button id="settings-btn" class="settings-btn" title="Alterar emojis">⚙️</button>
         
-        <h1>📅 Que dia é hoje?</h1>
+        <header class="hero">
+            <div class="hero-rainbow" aria-hidden="true">🌈</div>
+            <p class="hello">Olá, pequeno explorador!</p>
+            <h1>Que dia é hoje?</h1>
+            <p id="today-date" class="today-date">Preparando o calendário...</p>
+        </header>
         
         <div class="days-grid">
             <div class="day-card" data-day="0">

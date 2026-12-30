@@ -82,7 +82,7 @@ activityForm.addEventListener('submit', (e) => {
     closeModal();
     activityForm.reset();
     document.querySelector('.icon-option').classList.add('selected');
-    activityIconInput.value = '🎮';
+    activityIconInput.value = '🚗';
 });
 
 function closeModal() {
@@ -150,6 +150,8 @@ function renderClockSlices() {
 
 function renderActivities() {
     activitiesContainer.innerHTML = '';
+    document.getElementById('activityCount').textContent =
+        `${sortedActivityCount()} ${sortedActivityCount() === 1 ? 'atividade' : 'atividades'}`;
     
     // Ordenar atividades por horário de início
     const sortedActivities = [...activities].sort((a, b) => {
@@ -157,19 +159,30 @@ function renderActivities() {
         const timeB = b.startTime.split(':').map(Number);
         return (timeA[0] * 60 + timeA[1]) - (timeB[0] * 60 + timeB[1]);
     });
+
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
     
     sortedActivities.forEach((activity, index) => {
         const activityDiv = document.createElement('div');
         activityDiv.className = 'activity';
+        if (isActivityCurrent(activity, currentMinutes)) {
+            activityDiv.classList.add('current');
+        }
         activityDiv.style.background = `linear-gradient(135deg, ${activity.color} 0%, ${adjustColor(activity.color, -30)} 100%)`;
+
+        const status = isActivityCurrent(activity, currentMinutes)
+            ? 'Agora!'
+            : getActivityStatus(activity, currentMinutes);
         
         activityDiv.innerHTML = `
             <div class="activity-icon">${activity.icon}</div>
             <div class="activity-details">
                 <h3>${activity.name}</h3>
                 <p>${activity.startTime} - ${activity.endTime}</p>
+                <span class="activity-status">${status}</span>
             </div>
-            <button class="delete-btn" data-id="${activity.id}">✓</button>
+            <button class="delete-btn" data-id="${activity.id}" aria-label="Excluir ${activity.name}" title="Excluir atividade">×</button>
         `;
         
         activitiesContainer.appendChild(activityDiv);
@@ -181,6 +194,37 @@ function renderActivities() {
             renderClockSlices();
         });
     });
+}
+
+function sortedActivityCount() {
+    return activities.length;
+}
+
+function timeToMinutes(time) {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+}
+
+function isActivityCurrent(activity, currentMinutes) {
+    const start = timeToMinutes(activity.startTime);
+    const end = timeToMinutes(activity.endTime);
+    return start <= end
+        ? currentMinutes >= start && currentMinutes < end
+        : currentMinutes >= start || currentMinutes < end;
+}
+
+function getActivityStatus(activity, currentMinutes) {
+    const start = timeToMinutes(activity.startTime);
+    if (currentMinutes < start) {
+        const remaining = start - currentMinutes;
+        if (remaining < 60) {
+            return `Em ${remaining} min`;
+        }
+        const hours = Math.floor(remaining / 60);
+        const minutes = remaining % 60;
+        return minutes ? `Em ${hours}h ${minutes}min` : `Em ${hours}h`;
+    }
+    return 'Já passou';
 }
 
 function adjustColor(color, percent) {
@@ -228,6 +272,7 @@ updateClock();
 
 // Atualizar relógio a cada segundo
 setInterval(updateClock, 1000);
+setInterval(renderActivities, 60000);
 
 // Adicionar interatividade aos elementos de atividade
 activitiesContainer.addEventListener('click', function(e) {

@@ -7,98 +7,79 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="sky-decor" aria-hidden="true">
+        <span class="sun">☀️</span>
+        <span class="cloud cloud-one">☁️</span>
+        <span class="cloud cloud-two">☁️</span>
+        <span class="star star-one">★</span>
+        <span class="star star-two">★</span>
+        <span class="star star-three">★</span>
+    </div>
+
     <div class="container">
-        <h1>⏰ Meu Horário do Dia</h1>
-        
+        <header class="hero">
+            <p class="hello">Olá, pequeno explorador!</p>
+            <h1><span aria-hidden="true">⏰</span> Meu Horário do Dia</h1>
+        </header>
+
         <div class="main-content">
-        <div class="clock-section">
-            <svg class="clock" viewBox="0 0 400 400">
-                <!-- Fundo do relógio -->
-                <circle cx="200" cy="200" r="190" class="clock-face"/>
-                
-                <!-- Fatias de atividades -->
-                <!-- Almoço: 11:30 - 13:00 -->
-                <path class="activity-slice" id="lunch" d="M 200,200 L 200,20 A 180,180 0 0,1 254.72,40.36 Z" fill="#FFB347" opacity="0.7"/>
-                
-                <!-- Escova de dente: 13:00 - 14:00 -->
-                <path class="activity-slice" id="brush" d="M 200,200 L 254.72,40.36 A 180,180 0 0,1 290,50 Z" fill="#87CEEB" opacity="0.7"/>
-                
-                <!-- Ícones dentro das fatias -->
-                <text x="210" y="70" font-size="50" text-anchor="middle" dominant-baseline="middle" class="activity-icon-text">🍽️</text>
-                <text x="255" y="65" font-size="50" text-anchor="middle" dominant-baseline="middle" class="activity-icon-text">🪥</text>
-                
-                <!-- Números do relógio -->
-                <g class="numbers">
-                    <text x="200" y="55" text-anchor="middle" dominant-baseline="middle" class="number">12</text>
-                    <text x="330" y="205" text-anchor="middle" dominant-baseline="middle" class="number">3</text>
-                    <text x="200" y="330" text-anchor="middle" dominant-baseline="middle" class="number">6</text>
-                    <text x="70" y="205" text-anchor="middle" dominant-baseline="middle" class="number">9</text>
-                </g>
-                
-                <!-- Linhas das horas -->
-                <g class="hour-marks">
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(30 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(60 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(90 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(120 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(150 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(180 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(210 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(240 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(270 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(300 200 200)"/>
-                    <line x1="200" y1="20" x2="200" y2="45" stroke="#333" stroke-width="4" transform="rotate(330 200 200)"/>
-                </g>
-                
-                <!-- Ponteiros -->
-                <polygon class="hand hour-arrow" points="200,200 185,110 200,90 215,110" fill="#FF6B6B" vector-effect="non-scaling-stroke"/>
-                <line class="hand minute" x1="200" y1="200" x2="200" y2="50" stroke="#4ECDC4" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                <line class="hand second" x1="200" y1="200" x2="200" y2="40" stroke="#FFE66D" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                
-                <!-- Centro do relógio -->
-                <circle cx="200" cy="200" r="10" fill="#333"/>
-            </svg>
-            
-            <div class="current-time" id="currentTime">--:--</div>
+            <section class="clock-section" aria-label="Relógio">
+                <svg class="clock" viewBox="0 0 400 400" role="img" aria-label="Relógio com atividades do dia">
+                    <circle cx="200" cy="200" r="190" class="clock-face"/>
+                    <g class="numbers">
+                        <text x="200" y="55" text-anchor="middle" dominant-baseline="middle" class="number">12</text>
+                        <text x="275" y="78" text-anchor="middle" dominant-baseline="middle" class="number">1</text>
+                        <text x="322" y="125" text-anchor="middle" dominant-baseline="middle" class="number">2</text>
+                        <text x="330" y="205" text-anchor="middle" dominant-baseline="middle" class="number">3</text>
+                        <text x="322" y="285" text-anchor="middle" dominant-baseline="middle" class="number">4</text>
+                        <text x="275" y="322" text-anchor="middle" dominant-baseline="middle" class="number">5</text>
+                        <text x="200" y="330" text-anchor="middle" dominant-baseline="middle" class="number">6</text>
+                        <text x="125" y="322" text-anchor="middle" dominant-baseline="middle" class="number">7</text>
+                        <text x="78" y="285" text-anchor="middle" dominant-baseline="middle" class="number">8</text>
+                        <text x="70" y="205" text-anchor="middle" dominant-baseline="middle" class="number">9</text>
+                        <text x="78" y="125" text-anchor="middle" dominant-baseline="middle" class="number">10</text>
+                        <text x="125" y="78" text-anchor="middle" dominant-baseline="middle" class="number">11</text>
+                    </g>
+                    <g class="hour-marks">
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(30 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(60 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(90 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(120 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(150 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(180 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(210 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(240 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(270 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(300 200 200)"/>
+                        <line x1="200" y1="20" x2="200" y2="45" stroke="#6b7299" stroke-width="4" transform="rotate(330 200 200)"/>
+                    </g>
+                    <polygon class="hand hour-arrow" points="200,200 185,118 200,94 215,118" fill="#ff6b9d" vector-effect="non-scaling-stroke"/>
+                    <line class="hand minute" x1="200" y1="200" x2="200" y2="50" stroke="#5c6ac4" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                    <line class="hand second" x1="200" y1="200" x2="200" y2="40" stroke="#ffb703" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                    <circle cx="200" cy="200" r="15" fill="#fff" stroke="#5c6ac4" stroke-width="6"/>
+                </svg>
+                <div class="time-bubble">
+                    <span class="time-label">Agora são</span>
+                    <strong class="current-time" id="currentTime">--:--</strong>
+                </div>
+            </section>
+
+            <section class="schedule-section" aria-label="Atividades do dia">
+                <div class="schedule-heading">
+                    <div>
+                        <span class="eyebrow">Minha agenda</span>
+                        <h2>O que vamos fazer?</h2>
+                    </div>
+                    <div class="activity-count" id="activityCount">0 atividades</div>
+                </div>
+                <div class="activities" id="activities"></div>
+            </section>
         </div>
 
-
-        <div class="activities">
-            <div class="activity">
-                <div class="activity-icon">🍽️</div>
-                <div class="activity-details">
-                    <h3>Almoço</h3>
-                    <p>11:30 - 12:30</p>
-                </div>
-            </div>
-            <div class="activity">
-                <div class="activity-icon">🍽️</div>
-                <div class="activity-details">
-                    <h3>Café da manhã</h3>
-                    <p>07:00 - 08:00</p>
-                </div>
-            </div>
-            <div class="activity">
-                <div class="activity-icon">🏃</div>
-                <div class="activity-details">
-                    <h3>Brincar</h3>
-                    <p>08:00 - 11:00</p>
-             </div>
-  
-            <div class="activity">
-                <div class="activity-icon">🪥</div>
-                <div class="activity-details">
-                    <h3>Escova de Dente</h3>
-                    <p>12:30 - 13:00</p>
-                </div>
-            </div>
-        </div>
-        </div>
-        
         <div class="button-group">
-            <button class="add-activity-btn" id="addActivityBtn">+</button>
-            <button class="reset-btn" id="resetBtn">🔄</button>
+            <button class="add-activity-btn" id="addActivityBtn"><span aria-hidden="true">＋</span> Nova atividade</button>
+            <button class="reset-btn" id="resetBtn"><span aria-hidden="true">↻</span> Restaurar</button>
         </div>
     </div>
     
@@ -116,7 +97,7 @@
                 <div class="form-group">
                     <label for="activityIcon">Escolha um ícone:</label>
                     <div class="icon-picker">
-                        <button type="button" class="icon-option" data-icon="🚗">🚗</button>
+                        <button type="button" class="icon-option selected" data-icon="🚗">🚗</button>
                         <button type="button" class="icon-option" data-icon="📚">📚</button>
                         <button type="button" class="icon-option" data-icon="🍽️">🍽️</button>
                         <button type="button" class="icon-option" data-icon="🧩">🧩</button>
@@ -125,7 +106,7 @@
                         <button type="button" class="icon-option" data-icon="🪥">🪥</button>
                         <button type="button" class="icon-option" data-icon="🚿">🚿</button>
                     </div>
-                    <input type="hidden" id="activityIcon" value="🎮" required>
+                    <input type="hidden" id="activityIcon" value="🚗" required>
                 </div>
                 
                 <div class="form-group">

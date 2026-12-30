@@ -44,6 +44,13 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Atualizar texto com dia atual
     document.getElementById('today-day').textContent = diasSemana[dayOfWeek];
+
+    const meses = [
+        'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+        'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+    ];
+    document.getElementById('today-date').textContent =
+        `${today.getDate()} de ${meses[today.getMonth()]} de ${today.getFullYear()}`;
     
     // Remover interatividade - não permitir clique em outros dias
     dayCards.forEach((card) => {
