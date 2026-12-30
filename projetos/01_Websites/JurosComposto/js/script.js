@@ -6,8 +6,8 @@ function calcularJurosCompostos() {
 
   const montante = valorInicial * Math.pow(1 + taxaJuros, qtdMeses);
 
-  resultadoDiv.textContent = `Montante após ${qtdMeses} meses: R$ ${montante.toFixed(2)}`;
-  resultadoDiv.style.display = 'block';
+  resultadoDiv.textContent = `Montante: ${formatarMoeda(montante)}`;
+  resultadoDiv.classList.add('show');
 }
 
 function calcularJurosSimples() {
@@ -18,6 +18,13 @@ function calcularJurosSimples() {
 
   const montante = valorInicial * (1 + (taxaJuros * qtdMeses));
 
-  resultadoDiv.textContent = `Montante após ${qtdMeses} meses: R$ ${montante.toFixed(2)}`;
-  resultadoDiv.style.display = 'block';
+  resultadoDiv.textContent = `Montante: ${formatarMoeda(montante)}`;
+  resultadoDiv.classList.add('show');
+}
+
+function formatarMoeda(valor) {
+  return valor.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  });
 }

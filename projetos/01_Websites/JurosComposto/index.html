@@ -6,54 +6,92 @@
   <title>Calculadora de Juros</title>
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="css/styles.css">
-  <style>
-   
-  </style>
 </head>
-<body style="min-height: 100vh; overflow-y: auto; padding: 20px; background: #f7f7f7;">
+<body>
 
 <div class="container">
-  <!-- Formulário de Juros Compostos -->
-  <form class="form-card" onsubmit="event.preventDefault(); calcularJurosCompostos();">
-    <h2>Juros Compostos</h2>
-    <label>Valor Inicial (R$):</label>
-    <input id="valorInicial" type="number" step="0.01" required>
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Simulador financeiro</span>
+      <h1>Compare os rendimentos</h1>
+    </div>
+  </header>
 
-    <select id="periodoCompostos">
-      <option value="mes">Ao Mês</option>
-      <option value="ano">Ao Ano</option>
-    </select>
-    
-    <label>Taxa de Juros (% ao período):</label>
-    <input id="taxaJuros" type="number" step="0.01" required>
+  <div class="calculator-grid">
+    <form class="form-card compound-card" onsubmit="event.preventDefault(); calcularJurosCompostos();">
+      <div class="card-heading">
+        <span class="card-icon" aria-hidden="true">↗</span>
+        <div>
+          <span class="card-kicker">Reinvestindo os ganhos</span>
+          <h2>Juros Compostos</h2>
+        </div>
+      </div>
 
-    <label>Quantidade de Meses:</label>
-    <input id="qtdMeses" type="number" required>
+      <div class="fields">
+        <label for="valorInicial">Valor inicial
+          <span class="input-wrap currency">
+            <input id="valorInicial" type="number" step="0.01" min="0" placeholder="10.000,00" required>
+          </span>
+        </label>
 
-    <button class="btncalc" type="submit">Calcular</button>
+        <label for="taxaJuros">Taxa de juros
+          <span class="input-wrap percent">
+            <input id="taxaJuros" type="number" step="0.01" min="0" placeholder="1,00" required>
+          </span>
+        </label>
 
-    <div id="resultadoCompostos" class="resultado"></div>
-  </form>
+        <label for="qtdMeses">Período
+          <span class="input-wrap period">
+            <input id="qtdMeses" type="number" min="1" placeholder="12" required>
+            <select id="periodoCompostos" aria-label="Período dos juros compostos">
+              <option value="mes">meses</option>
+              <option value="ano">anos</option>
+            </select>
+          </span>
+        </label>
+      </div>
 
-  <!-- Formulário de Juros Simples -->
-  <form class="form-card" onsubmit="event.preventDefault(); calcularJurosSimples();">
-    <h2>Juros Simples</h2>
-    <label>Valor Inicial (R$):</label>
-    <input id="valorInicialSimples" type="number" step="0.01" required>
-    <select id="periodoCompostos">
-      <option value="mes">Ao Mês</option>
-      <option value="ano">Ao Ano</option>
-    </select>
-    <label>Taxa de Juros (% ao periodo):</label>
-    <input id="taxaJurosSimples" type="number" step="0.01" required>
+      <button class="btncalc" type="submit">Calcular rendimento</button>
+      <div id="resultadoCompostos" class="resultado" role="status" aria-live="polite"></div>
+    </form>
 
-    <label>Quantidade de Meses:</label>
-    <input id="qtdMesesSimples" type="number" required>
+    <form class="form-card simple-card" onsubmit="event.preventDefault(); calcularJurosSimples();">
+      <div class="card-heading">
+        <span class="card-icon" aria-hidden="true">—</span>
+        <div>
+          <span class="card-kicker">Sem reinvestir os ganhos</span>
+          <h2>Juros Simples</h2>
+        </div>
+      </div>
 
-    <button class="btncalc" type="submit">Calcular</button>
+      <div class="fields">
+        <label for="valorInicialSimples">Valor inicial
+          <span class="input-wrap currency">
+            <input id="valorInicialSimples" type="number" step="0.01" min="0" placeholder="10.000,00" required>
+          </span>
+        </label>
 
-    <div id="resultadoSimples" class="resultado"></div>
-  </form>
+        <label for="taxaJurosSimples">Taxa de juros
+          <span class="input-wrap percent">
+            <input id="taxaJurosSimples" type="number" step="0.01" min="0" placeholder="1,00" required>
+          </span>
+        </label>
+
+        <label for="qtdMesesSimples">Período
+          <span class="input-wrap period">
+            <input id="qtdMesesSimples" type="number" min="1" placeholder="12" required>
+            <select id="periodoSimples" aria-label="Período dos juros simples">
+              <option value="mes">meses</option>
+              <option value="ano">anos</option>
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <button class="btncalc" type="submit">Calcular rendimento</button>
+      <div id="resultadoSimples" class="resultado" role="status" aria-live="polite"></div>
+    </form>
+  </div>
 </div>
 
 <script src="js/script.js"></script>

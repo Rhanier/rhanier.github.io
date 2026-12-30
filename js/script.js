@@ -70,3 +70,14 @@
       document.querySelector('.project-list').appendChild(novoItem);
     }
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const iframe = document.getElementById('projeto-frame');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('main-content');
+
+    if (iframe && iframe.getAttribute('src') === 'projetos/00_Testes/index.html') {
+      sidebar.classList.add('hidden');
+      mainContent.style.padding = '0';
+    }
+  });

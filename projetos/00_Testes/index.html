@@ -1,26 +1,754 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jardim da Elisa</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at center,#fff8ff 0%,#eddaf8 65%,#d6b3ed 100%);color:#80529e}.screen{height:100dvh;width:100vw;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:5vh 9vw}.card{position:relative;z-index:1;width:min(100%,1300px);max-height:90vh;padding:clamp(12px,3vh,38px) 3vw;text-align:center;background:rgba(255,250,248,.76);border:2px solid rgba(255,255,255,.7);border-radius:35px;box-shadow:0 8px 35px #9a70b32b}.butterfly{font-size:clamp(22px,4vh,45px)}h1{font-size:clamp(32px,6.5vw,105px);font-weight:normal;line-height:1.1;margin:2vh 0;color:#8856a8}h1 em{color:#ad76c6;font-weight:normal}.line{font-size:clamp(18px,3vh,32px);color:#c59ad6;letter-spacing:1vw}p{font-size:clamp(22px,4.2vw,66px);margin:2vh 0 1vh}strong{display:block;font-size:clamp(30px,5.4vw,82px);font-weight:normal;font-style:italic;color:#a36bbd}.decor{position:absolute;font-size:clamp(22px,3.4vw,54px);line-height:2;opacity:.8}.left{left:2vw}.right{right:2vw}.bottom{position:absolute;bottom:1vh;left:0;width:100%;text-align:center;font-size:clamp(17px,3vw,42px);white-space:nowrap}@media(max-aspect-ratio:1/1){.screen{padding:5vh 5vw}.card{padding:3vh 3vw}h1{font-size:clamp(30px,8vw,70px)}p{font-size:clamp(20px,5vw,42px)}strong{font-size:clamp(27px,7vw,55px)}.decor{opacity:.3}}
-</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosso Dia</title>
+  <style>
+    :root {
+      --bg: #eef2f1;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-soft: #f7f8f6;
+      --text: #1f2927;
+      --muted: #73807d;
+      --line: #dde4e1;
+      --accent: #cf7357;
+      --accent-soft: #f3e5df;
+      --sage: #748f86;
+      --sage-soft: #e5ece8;
+      --blue: #7187a6;
+      --shadow: 0 18px 50px rgba(58, 79, 73, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      padding: clamp(18px, 2.2vw, 36px);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(194, 210, 205, 0.55), transparent 24%),
+        linear-gradient(135deg, #f7f8f5 0%, var(--bg) 100%);
+    }
+
+    body.night {
+      --bg: #192225;
+      --surface: rgba(39, 50, 51, 0.94);
+      --surface-soft: #303b3b;
+      --text: #edf3ef;
+      --muted: #adbab5;
+      --line: #465452;
+      --accent: #d48b70;
+      --accent-soft: #59433c;
+      --sage-soft: #3c4e49;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+      background: linear-gradient(145deg, #1d292b 0%, #111819 100%);
+    }
+
+    .dashboard {
+      height: calc(100vh - clamp(36px, 4.4vw, 72px));
+      max-width: 1800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: clamp(14px, 1.7vh, 26px);
+    }
+
+    .header {
+      min-height: clamp(112px, 15vh, 170px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      padding: 14px 4px 12px;
+    }
+
+    .date-block {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      gap: clamp(14px, 1.5vw, 28px);
+    }
+
+    .day-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(82px, 8.2vw, 150px);
+      line-height: .78;
+      letter-spacing: -.06em;
+      color: var(--text);
+    }
+
+    .date-copy { padding-bottom: 3px; }
+
+    .greeting {
+      margin-bottom: 5px;
+      color: var(--sage);
+      font-size: clamp(14px, 1.1vw, 20px);
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .weekday {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 3.5vw, 64px);
+      line-height: 1;
+    }
+
+    .month {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.35vw, 24px);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2vw, 36px);
+    }
+
+    .weather {
+      min-width: clamp(180px, 14vw, 260px);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-right: clamp(18px, 2vw, 36px);
+      border-right: 1px solid var(--line);
+    }
+
+    .weather-icon {
+      font-size: clamp(42px, 4vw, 70px);
+      line-height: 1;
+    }
+
+    .weather-temp {
+      font-size: clamp(30px, 3vw, 54px);
+      line-height: 1;
+      font-weight: 650;
+    }
+
+    .weather-copy {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: clamp(12px, 1vw, 17px);
+    }
+
+    .clock {
+      min-width: clamp(190px, 13vw, 240px);
+      text-align: right;
+    }
+
+    .clock-time {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(52px, 5.2vw, 96px);
+      line-height: .9;
+      letter-spacing: -.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-period {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: clamp(13px, 1vw, 18px);
+      letter-spacing: .04em;
+    }
+
+    .main-grid {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(230px, 0.82fr) minmax(530px, 2fr) minmax(250px, 0.92fr);
+      gap: clamp(12px, 1.25vw, 22px);
+    }
+
+    .panel {
+      min-height: 0;
+      border: 1px solid rgba(205, 215, 211, 0.82);
+      border-radius: clamp(18px, 1.5vw, 28px);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .agenda-panel,
+    .week-panel,
+    .insights-panel {
+      overflow: hidden;
+    }
+
+    .panel-header {
+      height: clamp(62px, 7vh, 78px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 clamp(18px, 1.5vw, 28px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(20px, 1.55vw, 28px);
+      font-weight: 700;
+    }
+
+    .panel-kicker {
+      color: var(--muted);
+      font-size: clamp(11px, .75vw, 14px);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .agenda-list {
+      height: calc(100% - clamp(62px, 7vh, 78px));
+      overflow: hidden;
+      display: grid;
+      grid-auto-rows: minmax(82px, 1fr);
+      gap: 0;
+      padding: 4px clamp(14px, 1.2vw, 22px);
+    }
+
+    .agenda-item {
+      display: grid;
+      grid-template-columns: clamp(58px, 4.5vw, 82px) 1fr;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .agenda-item:last-child { border-bottom: 0; }
+
+    .agenda-time {
+      color: var(--accent);
+      font-size: clamp(16px, 1.25vw, 22px);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .agenda-name {
+      font-size: clamp(14px, 1.05vw, 18px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .agenda-meta {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: clamp(11px, .8vw, 14px);
+    }
+
+    .empty-state {
+      height: 100%;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      margin-bottom: 10px;
+      color: var(--sage);
+      font-size: clamp(36px, 3vw, 52px);
+    }
+
+    .week-panel {
+      display: grid;
+      grid-template-rows: clamp(62px, 7vh, 78px) minmax(0, 1fr);
+    }
+
+    .week-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .day-card {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(16px, 1.5vh, 24px) clamp(6px, .55vw, 10px);
+      border-right: 1px solid var(--line);
+    }
+
+    .day-card:last-child { border-right: 0; }
+
+    .day-card.today {
+      background: var(--accent-soft);
+    }
+
+    .day-card.today::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      width: 64%;
+      height: 4px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
+
+    .day-name {
+      color: var(--muted);
+      font-size: clamp(11px, .78vw, 14px);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .day-date {
+      margin-top: clamp(8px, 1vh, 14px);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 2.9vw, 52px);
+      line-height: 1;
+    }
+
+    .day-card.today .day-date { color: var(--accent); }
+
+    .event-dots {
+      width: 100%;
+      margin-top: clamp(14px, 2vh, 24px);
+      display: grid;
+      gap: clamp(7px, 1vh, 12px);
+    }
+
+    .event-chip {
+      min-height: 42px;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      text-align: left;
+      border-left: 3px solid var(--chip, var(--sage));
+    }
+
+    .event-icon { text-align: center; font-size: clamp(14px, 1.15vw, 20px); }
+
+    .event-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: clamp(10px, .75vw, 13px);
+      font-weight: 750;
+    }
+
+    .event-time {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: clamp(9px, .65vw, 12px);
+    }
+
+    .insights-panel {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .insight-feature {
+      min-height: 0;
+      display: grid;
+      align-content: center;
+      padding: clamp(18px, 2vw, 34px);
+      text-align: center;
+    }
+
+    .feature-icon {
+      margin: 0 auto clamp(12px, 1.5vh, 20px);
+      width: clamp(64px, 5vw, 92px);
+      height: clamp(64px, 5vw, 92px);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      font-size: clamp(32px, 2.8vw, 48px);
+    }
+
+    .feature-label {
+      color: var(--sage);
+      font-size: clamp(10px, .75vw, 13px);
+      font-weight: 850;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .feature-title {
+      margin-top: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(20px, 1.55vw, 28px);
+      line-height: 1.15;
+    }
+
+    .feature-copy {
+      max-width: 25ch;
+      margin: 10px auto 0;
+      color: var(--muted);
+      font-size: clamp(12px, .85vw, 15px);
+      line-height: 1.45;
+    }
+
+    .footer-status {
+      min-height: clamp(56px, 7vh, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 clamp(16px, 1.5vw, 26px);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: clamp(11px, .78vw, 14px);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #78a38e;
+    }
+
+    @media (max-width: 1100px) {
+      body { overflow: auto; }
+      .dashboard { height: auto; min-height: calc(100vh - 36px); }
+      .main-grid { grid-template-columns: 260px minmax(520px, 1fr); }
+      .insights-panel { grid-column: 1 / -1; min-height: 190px; grid-template-columns: 1fr auto; grid-template-rows: 1fr; }
+      .insights-panel .panel-header { display: none; }
+      .insight-feature { grid-template-columns: auto 1fr; column-gap: 18px; text-align: left; align-items: center; }
+      .feature-icon { grid-row: 1 / 4; margin: 0; }
+      .feature-copy { margin: 6px 0 0; max-width: 45ch; }
+      .footer-status { width: 220px; border: 0; border-left: 1px solid var(--line); padding-left: 18px; }
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 10px; }
+      .dashboard { height: auto; }
+      .header { grid-template-columns: 1fr; }
+      .header-right { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; }
+      .weather { flex: 1; }
+      .main-grid { grid-template-columns: 1fr; }
+      .week-panel { min-height: 500px; }
+      .week-grid { grid-template-columns: repeat(7, 86px); overflow-x: auto; }
+      .agenda-panel { min-height: 300px; }
+      .insights-panel { grid-column: auto; }
+      .day-number { font-size: 76px; }
+      .weekday { font-size: 34px; }
+      .clock-time { font-size: 50px; }
+    }
+  </style>
 </head>
 <body>
-<main class="screen">
-<div class="decor left" aria-hidden="true">🌸<br>🌿<br>🌷</div>
-<section class="card">
-<div class="butterfly" aria-hidden="true">🦋 ✨ 🦋</div>
-<h1>Jardim da <em>Elisa!</em></h1>
-<div class="line" aria-hidden="true">✿ ❀ ✿</div>
-<p>Bebidas na geladeira.</p>
-<strong>Sirva-se! ♡</strong>
-</section>
-<div class="decor right" aria-hidden="true">🌷<br>🌿<br>🌸</div>
-<div class="bottom" aria-hidden="true">🌷 🌼 🌸 🌿 🌷 🌸 🌼 🌷</div>
-</main>
+  <main class="dashboard">
+    <header class="header">
+      <section class="date-block" aria-label="Data atual">
+        <div class="day-number" id="dayNumber">30</div>
+        <div class="date-copy">
+          <div class="greeting" id="greeting">Boa tarde</div>
+          <h1 class="weekday" id="weekday">quarta-feira</h1>
+          <div class="month" id="month">dezembro de 2026</div>
+        </div>
+      </section>
+
+      <div class="header-right">
+        <section class="weather" aria-label="Previsão do tempo">
+          <div class="weather-icon" id="weatherIcon">☀️</div>
+          <div>
+            <div class="weather-temp" id="temperature">--°</div>
+            <div class="weather-copy" id="weatherCopy">Atualizando previsão</div>
+          </div>
+        </section>
+
+        <section class="clock" aria-label="Hora atual">
+          <div class="clock-time" id="clock">00:00</div>
+          <div class="clock-period" id="clockPeriod">Período da tarde</div>
+        </section>
+      </div>
+    </header>
+
+    <section class="main-grid">
+      <aside class="panel agenda-panel">
+        <header class="panel-header">
+          <h2 class="panel-title">Próximos compromissos</h2>
+        </header>
+        <div class="agenda-list" id="agendaList"></div>
+      </aside>
+
+      <section class="panel week-panel">
+        <header class="panel-header">
+          <h2 class="panel-title">Esta semana</h2>
+          <span class="panel-kicker" id="weekRange">Semana atual</span>
+        </header>
+        <div class="week-grid" id="weekGrid"></div>
+      </section>
+
+      <aside class="panel insights-panel">
+        <header class="panel-header">
+          <h2 class="panel-title">Para hoje</h2>
+        </header>
+        <div class="insight-feature">
+          <div class="feature-icon" id="tipIcon">🌿</div>
+          <div class="feature-label" id="tipLabel">Sugestão do dia</div>
+          <h3 class="feature-title" id="tipTitle">Prepare o dia com calma</h3>
+          <p class="feature-copy" id="tipCopy">Seu painel mostrará aqui uma orientação prática baseada no clima e no horário.</p>
+        </div>
+        <footer class="footer-status">
+          <span><i class="status-dot"></i><span id="updateStatus">Dados atualizados</span></span>
+          <span id="lastUpdate">agora</span>
+        </footer>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const LAT = -22.9099;
+    const LON = -47.0626;
+    const DAYS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+    const DAYS_SHORT = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+    const MONTHS = [
+      "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+      "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+    ];
+    const MONTHS_SHORT = [
+      "jan", "fev", "mar", "abr", "mai", "jun",
+      "jul", "ago", "set", "out", "nov", "dez"
+    ];
+
+    let events = [];
+    let weather = null;
+
+    const iso = date =>
+      `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+    function updateClock() {
+      const now = new Date();
+      const hour = now.getHours();
+      document.getElementById("clock").textContent =
+        now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("dayNumber").textContent = String(now.getDate()).padStart(2, "0");
+      document.getElementById("weekday").textContent = DAYS[now.getDay()];
+      document.getElementById("month").textContent =
+        `${MONTHS[now.getMonth()]} de ${now.getFullYear()}`;
+
+      let period;
+      if (hour < 12) period = ["Bom dia", "Período da manhã"];
+      else if (hour < 18) period = ["Boa tarde", "Período da tarde"];
+      else period = ["Boa noite", "Período da noite"];
+
+      document.getElementById("greeting").textContent = period[0];
+      document.getElementById("clockPeriod").textContent = period[1];
+      document.body.classList.toggle("night", hour >= 18 || hour < 6);
+    }
+
+    function weatherDescription(code) {
+      if (code === 0) return ["☀️", "Céu limpo"];
+      if (code <= 2) return ["🌤️", "Sol com nuvens"];
+      if (code === 3) return ["☁️", "Nublado"];
+      if (code <= 48) return ["🌫️", "Neblina"];
+      if (code <= 57) return ["🌦️", "Garoa"];
+      if (code <= 67) return ["🌧️", "Chuva"];
+      if (code <= 77) return ["❄️", "Frio"];
+      if (code <= 82) return ["🌦️", "Pancadas de chuva"];
+      return ["⛈️", "Tempestade"];
+    }
+
+    async function loadWeather() {
+      try {
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
+          "&current=temperature_2m,weather_code,precipitation" +
+          "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+          "&timezone=America%2FSao_Paulo&forecast_days=1";
+        const response = await fetch(url);
+        const data = await response.json();
+        weather = data;
+
+        const [icon, description] = weatherDescription(data.current.weather_code);
+        const max = Math.round(data.daily.temperature_2m_max[0]);
+        const min = Math.round(data.daily.temperature_2m_min[0]);
+        const rain = data.daily.precipitation_probability_max[0];
+
+        document.getElementById("weatherIcon").textContent = icon;
+        document.getElementById("temperature").textContent =
+          `${Math.round(data.current.temperature_2m)}°`;
+        document.getElementById("weatherCopy").textContent =
+          `${description} · ${min}° / ${max}° · chuva ${rain}%`;
+
+        updateTip();
+        document.getElementById("lastUpdate").textContent =
+          new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      } catch (error) {
+        document.getElementById("weatherIcon").textContent = "🌤️";
+        document.getElementById("temperature").textContent = "--°";
+        document.getElementById("weatherCopy").textContent = "Previsão indisponível";
+        document.getElementById("updateStatus").textContent = "Sem conexão";
+      }
+    }
+
+    function updateTip() {
+      const now = new Date();
+      const hour = now.getHours();
+
+      if (weather) {
+        const rain = weather.daily.precipitation_probability_max[0];
+        const min = weather.daily.temperature_2m_min[0];
+        const max = weather.daily.temperature_2m_max[0];
+
+        if (rain >= 60) {
+          setTip("☔", "Hoje precisa de cuidado", "Leve o guarda-chuva e confira a previsão antes de sair.");
+          return;
+        }
+        if (min < 15) {
+          setTip("🧥", "Dia mais fresco", "Reserve um casaco para o início da manhã ou o fim da tarde.");
+          return;
+        }
+        if (max > 30) {
+          setTip("💧", "Dia quente", "Tenha água por perto e use protetor solar nas saídas.");
+          return;
+        }
+      }
+
+      if (hour < 12) setTip("☕", "Comece devagar", "Separe as prioridades do dia e escolha a primeira tarefa.");
+      else if (hour < 18) setTip("🌿", "Faça uma pausa", "Uma breve pausa agora ajuda a retomar a tarde com energia.");
+      else setTip("🌙", "Hora de desacelerar", "Organize a casa e prepare a agenda de amanhã.");
+    }
+
+    function setTip(icon, title, copy) {
+      document.getElementById("tipIcon").textContent = icon;
+      document.getElementById("tipTitle").textContent = title;
+      document.getElementById("tipCopy").textContent = copy;
+    }
+
+    async function loadEvents() {
+      try {
+        const response = await fetch("events.json?" + Date.now());
+        if (!response.ok) throw new Error("Arquivo de eventos não encontrado");
+        events = await response.json();
+      } catch (error) {
+        events = [];
+      }
+      renderWeek();
+      renderAgenda();
+    }
+
+    function matchesEvent(event, date) {
+      return event.date === iso(date) || (
+        event.weekday !== undefined &&
+        Number(event.weekday) === date.getDay()
+      );
+    }
+
+    function renderWeek() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const monday = new Date(today);
+      monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+
+      document.getElementById("weekRange").textContent =
+        monday.getMonth() === sunday.getMonth()
+          ? `${monday.getDate()}–${sunday.getDate()} ${MONTHS_SHORT[sunday.getMonth()]}`
+          : `${monday.getDate()} ${MONTHS_SHORT[monday.getMonth()]} – ${sunday.getDate()} ${MONTHS_SHORT[sunday.getMonth()]}`;
+
+      const grid = document.getElementById("weekGrid");
+      grid.innerHTML = "";
+
+      for (let index = 0; index < 7; index++) {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + index);
+        const card = document.createElement("article");
+        card.className = "day-card" + (iso(date) === iso(today) ? " today" : "");
+        card.innerHTML =
+          `<div class="day-name">${DAYS_SHORT[date.getDay()]}</div>` +
+          `<div class="day-date">${date.getDate()}</div>` +
+          `<div class="event-dots"></div>`;
+
+        const dots = card.querySelector(".event-dots");
+        matchesEvents(date).slice(0, 3).forEach(event => {
+          const chip = document.createElement("div");
+          chip.className = "event-chip";
+          chip.style.setProperty("--chip", event.color || "#748f86");
+          chip.innerHTML =
+            `<div class="event-icon">${event.icon || "•"}</div>` +
+            `<div><div class="event-title">${escapeHtml(event.title)}</div>` +
+            `<div class="event-time">${event.time || "Dia inteiro"}</div></div>`;
+          dots.appendChild(chip);
+        });
+
+        grid.appendChild(card);
+      }
+    }
+
+    function matchesEvents(date) {
+      return events.filter(event => matchesEvent(event, date));
+    }
+
+    function renderAgenda() {
+      const now = new Date();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const todayEvents = matchesEvents(now)
+        .map(event => ({
+          ...event,
+          minutes: event.time ? timeToMinutes(event.time) : -1
+        }))
+        .filter(event => event.minutes < 0 || event.minutes >= currentMinutes)
+        .sort((a, b) => (a.minutes < 0 ? 9999 : a.minutes) - (b.minutes < 0 ? 9999 : b.minutes));
+
+      const list = document.getElementById("agendaList");
+      list.innerHTML = "";
+
+      if (!todayEvents.length) {
+        list.innerHTML =
+          '<div class="empty-state"><div>' +
+          '<div class="empty-icon">◌</div>' +
+          '<strong>Sem compromissos próximos</strong>' +
+          '</div></div>';
+        return;
+      }
+
+      todayEvents.slice(0, 5).forEach(event => {
+        const item = document.createElement("article");
+        item.className = "agenda-item";
+        item.innerHTML =
+          `<div class="agenda-time">${event.time || "Todo dia"}</div>` +
+          `<div><div class="agenda-name">${escapeHtml(event.title)}</div>` +
+          `<div class="agenda-meta">${event.time ? "Compromisso agendado" : "Programação do dia"}</div></div>`;
+        list.appendChild(item);
+      });
+    }
+
+    function timeToMinutes(time) {
+      const [hours, minutes] = time.split(":").map(Number);
+      return hours * 60 + minutes;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    updateClock();
+    updateTip();
+    loadWeather();
+    loadEvents();
+
+    setInterval(updateClock, 1000);
+    setInterval(() => {
+      updateTip();
+      renderWeek();
+      renderAgenda();
+    }, 60 * 1000);
+    setInterval(loadWeather, 30 * 60 * 1000);
+    setInterval(loadEvents, 10 * 60 * 1000);
+  </script>
 </body>
 </html>
-
